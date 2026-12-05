@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Lightning — 50 Light Therapy Protocols for Diseases</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            lightning: {
+              yellow: '#FACC15',
+              amber: '#F59E0B',
+              gold: '#EAB308',
+              blue: '#38BDF8',
+              cobalt: '#2563EB',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-secondary: #0d1526;
+      --glass-bg: rgba(15, 23, 42, 0.72);
+      --glass-border: rgba(148, 163, 184, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #facc15;
+      --accent-secondary: #38bdf8;
+      --accent-gold: #eab308;
+      --glow-color: rgba(250, 204, 21, 0.18);
+      --card-hover: rgba(30, 41, 59, 0.85);
+    }
+
+    html.eye-friendly {
+      --bg-base: #13221c;
+      --bg-secondary: #1a2e25;
+      --glass-bg: rgba(24, 43, 35, 0.78);
+      --glass-border: rgba(134, 239, 172, 0.2);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --accent-primary: #fde047;
+      --accent-secondary: #6ee7b7;
+      --accent-gold: #facc15;
+      --glow-color: rgba(110, 231, 183, 0.16);
+      --card-hover: rgba(31, 56, 45, 0.9);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(250, 204, 21, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(234, 179, 8, 0.08), transparent 45%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html.eye-friendly body {
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(110, 231, 183, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(253, 224, 71, 0.1), transparent 40%),
+        linear-gradient(180deg, rgba(19, 34, 28, 0.96), rgba(16, 29, 24, 0.98));
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .protocol-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .protocol-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(250, 204, 21, 0.45);
+      background: var(--card-hover);
+      box-shadow: 0 14px 30px -10px var(--glow-color);
+    }
+
+    html.eye-friendly .protocol-card:hover {
+      border-color: rgba(110, 231, 183, 0.5);
+    }
+
+    .gold-badge {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(234, 179, 8, 0.08));
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fde047;
+    }
+
+    .blue-badge {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(37, 99, 235, 0.1));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+
+    html.eye-friendly .blue-badge {
+      background: linear-gradient(135deg, rgba(110, 231, 183, 0.18), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #a7f3d0;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(250, 204, 21, 0.5);
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .timer-active-pulse {
+      animation: pulseSoft 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-400 selection:text-slate-950">
+  <!-- Toast / Status Banner Container (No alert() used anywhere) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Top Navigation & Theme Header -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-700/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Inline SVG Lightning & Photon Emblem -->
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-400 via-amber-400 to-sky-400 p-[1.5px] shrink-0 shadow-lg shadow-yellow-500/20">
+          <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center">
+            <svg class="w-6 h-6 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="rgba(250, 204, 21, 0.22)" />
+            </svg>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white truncate">
+              AI Lightning
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full gold-badge">
+              50 Protocols
+            </span>
+          </div>
+          <p class="text-xs sm:text-[13px] text-slate-400 truncate">
+            Photobiomodulation &amp; Light Therapy Reference Explorer
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Theme Toggle & Quick Jump Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium glass-panel hover:border-yellow-400/60 text-slate-100 flex items-center gap-2 transition cursor-pointer"
+          title="Switch between Dark Glassmorphism and Eye-Friendly Green/Paper reading mode"
+        >
+          <span id="theme-icon" class="w-3.5 h-3.5 rounded-full bg-emerald-400 inline-block ring-2 ring-emerald-300/30"></span>
+          <span id="theme-label">Eye-Friendly Mode</span>
+        </button>
+
+        <a
+          href="#advisor-section"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-yellow-400 to-amber-400 text-slate-950 hover:brightness-105 transition shadow-md shadow-yellow-400/20"
+        >
+          AI Advisor &amp; Timer
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+    <!-- Hero & Medical Disclaimer Banner -->
+    <section class="glass-panel rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full blue-badge text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            PBM • Red / NIR • Blue • Narrowband UV • Full-Spectrum
+          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            50 Light Therapy Protocols for <span class="text-yellow-400">Diseases</span> &amp; <span class="text-sky-400">Clinical Recovery</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+            Explore structured photobiomodulation (PBM) and medical light therapy reference protocols mapped across neurological, dermatological, musculoskeletal, metabolic, ocular, circadian, and pain conditions. Match symptoms with the AI Protocol Advisor and run timed sessions locally.
+          </p>
+
+          <!-- Key Metrics Strip -->
+          <div class="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-slate-900/60 border border-slate-700/50 p-3">
+              <div class="text-xl sm:text-2xl font-bold text-yellow-400 font-mono">50</div>
+              <div class="text-xs text-slate-400">Mapped Protocols</div>
+            </div>
+            <div class="rounded-2xl bg-slate-900/60 border border-slate-700/50 p-3">
+              <div class="text-xl sm:text-2xl font-bold text-sky-400 font-mono" id="stat-favorites">0</div>
+              <div class="text-xs text-slate-400">Saved Favorites</div>
+            </div>
+            <div class="rounded-2xl bg-slate-900/60 border border-slate-700/50 p-3">
+              <div class="text-xl sm:text-2xl font-bold text-amber-300 font-mono" id="stat-sessions">0</div>
+              <div class="text-xs text-slate-400">Completed Sessions</div>
+            </div>
+            <div class="rounded-2xl bg-slate-900/60 border border-slate-700/50 p-3">
+              <div class="text-xl sm:text-2xl font-bold text-emerald-300 font-mono">415–1064nm</div>
+              <div class="text-xs text-slate-400">Spectrum Coverage</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spectrum Visual Bar Card -->
+        <div class="lg:col-span-4 rounded-2xl bg-slate-950/75 border border-slate-700/60 p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-yellow-400">Therapeutic Spectrum Map</span>
+            <span class="text-[11px] text-slate-400 font-mono">nm Reference</span>
+          </div>
+
+          <!-- Gradient Spectrum Bar -->
+          <div class="h-4 w-full rounded-full overflow-hidden border border-white/10" style="background: linear-gradient(90deg, #a855f7 0%, #3b82f6 22%, #22c55e 42%, #eab308 56%, #ef4444 74%, #991b1b 88%, #450a0a 100%);"></div>
+          <div class="flex justify-between text-[11px] font-mono text-slate-400">
+            <span>UV / Violet</span>
+            <span>Blue 415</span>
+            <span>Red 630–660</span>
+            <span>NIR 810–1064</span>
+          </div>
+
+          <div class="space-y-2 pt-1 text-xs">
+            <div class="flex items-center justify-between py-1.5 border-b border-slate-800">
+              <span class="text-slate-300 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Blue (415–480nm)
+              </span>
+              <span class="text-slate-400">Acne, Circadian, Alertness</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-slate-800">
+              <span class="text-slate-300 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Red (630–670nm)
+              </span>
+              <span class="text-slate-400">Skin, Wounds, Hair, Retina</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5">
+              <span class="text-slate-300 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-900 ring-1 ring-amber-400/50"></span> Near-IR (810–1064nm)
+              </span>
+              <span class="text-slate-400">Joints, Nerves, Brain, Muscle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical Disclaimer Box -->
+      <div class="mt-6 rounded-2xl bg-amber-500/10 border border-amber-400/35 p-4 flex items-start gap-3">
+        <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <div class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+          <strong class="text-yellow-300 font-semibold">Medical &amp; Clinical Disclaimer:</strong>
+          Light therapy and photobiomodulation (PBM) protocols shown here are educational and clinical reference summaries—not medical prescriptions or standalone cures. Certain conditions (such as neonatal jaundice, vitiligo narrowband UVB, active malignancies, photosensitivity disorders, or retinal pathology) require direct physician supervision, calibrated medical devices, and eye protection. Always consult a qualified healthcare provider before starting or modifying light therapy.
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Light Protocol Advisor & Built-In Session Timer -->
+    <section id="advisor-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left 7 Cols: AI Symptom & Disease Matcher -->
+      <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-yellow-400/15 border border-yellow-400/40 flex items-center justify-center text-yellow-400 font-bold text-sm">
+                AI
+              </span>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-white">AI Light Protocol Advisor</h3>
+                <p class="text-xs text-slate-400">Describe a disease, symptom, or recovery goal to match from #01–#50</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">
+              Smart Symptom Matcher
+            </span>
+          </div>
+
+          <!-- Input & Quick Symptom Chips -->
+          <div class="space-y-2.5">
+            <label for="advisor-input" class="block text-xs font-medium text-slate-300">
+              Condition, symptom, or therapeutic goal
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="advisor-input"
+                type="text"
+                placeholder="e.g., knee osteoarthritis, seasonal mood, neuropathic foot pain, acne, migraine..."
+                class="flex-1 rounded-xl bg-slate-950/75 border border-slate-700/70 focus:border-yellow-400 focus:outline-none px-4 py-2.5 text-sm text-white placeholder-slate-500"
+              />
+              <button
+                id="advisor-match-btn"
+                type="button"
+                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-400 text-slate-950 font-semibold text-sm hover:brightness-105 transition cursor-pointer shrink-0"
+              >
+                Recommend Protocol
+              </button>
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="flex flex-wrap gap-1.5 pt-1" id="quick-symptom-chips">
+              <button type="button" data-symptom="seasonal affective disorder low mood" class="quick-chip px-2.5 py-1 rounded-lg text-xs bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 text-slate-300 cursor-pointer transition">
+                Seasonal Mood
+              </button>
+              <button type="button" data-symptom="osteoarthritis joint stiffness pain" class="quick-chip px-2.5 py-1 rounded-lg text-xs bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 text-slate-300 cursor-pointer transition">
+                Joint Pain
+              </button>
+              <button type="button" data-symptom="diabetic peripheral neuropathy tingling" class="quick-chip px-2.5 py-1 rounded-lg text-xs bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 text-slate-300 cursor-pointer transition">
+                Neuropathy
+              </button>
+              <button type="button" data-symptom="acne vulgaris blemishes" class="quick-chip px-2.5 py-1 rounded-lg text-xs bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 text-slate-300 cursor-pointer transition">
+                Acne
+              </button>
+              <button type="button" data-symptom="insomnia circadian rhythm sleep" class="quick-chip px-2.5 py-1 rounded-lg text-xs bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 text-slate-300 cursor-pointer transition">
+                Sleep &amp; Circadian
+              </button>
+              <button type="button" data-symptom="migraine headache tension" class="quick-chip px-2.5 py-1 rounded-lg text-xs bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 text-slate-300 cursor-pointer transition">
+                Migraine
+              </button>
+            </div>
+          </div>
+
+          <!-- Recommended Protocol Output Card -->
+          <div id="advisor-result" class="rounded-2xl bg-slate-950/75 border border-yellow-400/30 p-4 sm:p-5 space-y-3.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Session Countdown Timer & Audio Cue -->
+      <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Session Countdown Timer</h3>
+              <p class="text-xs text-slate-400">Timed session tracker with synthesized audio cue</p>
+            </div>
+            <span id="timer-protocol-badge" class="text-xs font-mono px-2.5 py-1 rounded-full gold-badge">
+              #01 Protocol
+            </span>
+          </div>
+
+          <!-- Active Protocol Selector & Duration -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="timer-protocol-select" class="block text-[11px] font-medium text-slate-400 mb-1">
+                Active Protocol
+              </label>
+              <select
+                id="timer-protocol-select"
+                class="w-full rounded-xl bg-slate-950/80 border border-slate-700/70 focus:border-sky-400 focus:outline-none px-3 py-2 text-xs sm:text-sm text-white"
+              ></select>
+            </div>
+            <div>
+              <label for="timer-minutes-input" class="block text-[11px] font-medium text-slate-400 mb-1">
+                Duration (Minutes)
+              </label>
+              <input
+                id="timer-minutes-input"
+                type="number"
+                min="1"
+                max="120"
+                value="15"
+                class="w-full rounded-xl bg-slate-950/80 border border-slate-700/70 focus:border-sky-400 focus:outline-none px-3 py-2 text-xs sm:text-sm font-mono text-white"
+              />
+            </div>
+          </div>
+
+          <!-- Pulse Mode & Audio Cue Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400">Pulse Mode:</span>
+              <select
+                id="timer-pulse-select"
+                class="rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1 text-xs font-mono text-yellow-300 focus:outline-none"
+              >
+                <option value="Continuous (CW)">Continuous (CW)</option>
+                <option value="10 Hz Alpha / Tissue">10 Hz Pulsed</option>
+                <option value="40 Hz Gamma / Neuro">40 Hz Pulsed</option>
+                <option value="100 Hz Recovery">100 Hz Pulsed</option>
+              </select>
+            </div>
+
+            <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
+              <input id="audio-cue-toggle" type="checkbox" checked class="rounded accent-yellow-400 w-4 h-4" />
+              <span>Audio Chime Cue</span>
+            </label>
+          </div>
+
+          <!-- Large Clock Display -->
+          <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 text-center space-y-2">
+            <div id="timer-swatch-line" class="h-1.5 w-24 mx-auto rounded-full bg-yellow-400"></div>
+            <div id="timer-display" class="text-4xl sm:text-5xl font-extrabold font-mono tracking-wider text-white timer-active-pulse">
+              15:00
+            </div>
+            <div id="timer-status-text" class="text-xs text-sky-400 font-medium">
+              Ready • Select protocol or press Start
+            </div>
+            <!-- Progress Bar -->
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mt-2">
+              <div id="timer-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-yellow-400 to-amber-400 transition-all duration-300" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer Action Buttons -->
+        <div class="grid grid-cols-3 gap-2.5 pt-1">
+          <button
+            id="timer-start-btn"
+            type="button"
+            class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-400 text-slate-950 font-bold text-sm hover:brightness-105 transition cursor-pointer"
+          >
+            Start
+          </button>
+          <button
+            id="timer-pause-btn"
+            type="button"
+            class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/60 text-white font-semibold text-sm transition cursor-pointer"
+          >
+            Pause
+          </button>
+          <button
+            id="timer-reset-btn"
+            type="button"
+            class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-slate-300 font-semibold text-sm transition cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter, Search & View Controls for the 50 Protocols -->
+    <section id="catalog-section" class="space-y-5">
+      <div class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">
+              Complete 50-Protocol Clinical Reference Catalog
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Showing <span id="visible-count" class="text-yellow-400 font-semibold font-mono">50</span> of 50 light therapy protocols
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-80 lg:w-96">
+            <input
+              id="catalog-search"
+              type="text"
+              placeholder="Search disease, wavelength, nm, mechanism..."
+              class="w-full rounded-xl bg-slate-950/80 border border-slate-700/70 focus:border-yellow-400 focus:outline-none pl-10 pr-9 py-2.5 text-sm text-white placeholder-slate-500"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <button
+              id="clear-search-btn"
+              type="button"
+              class="hidden absolute right-3 top-2.5 text-xs text-slate-400 hover:text-white cursor-pointer"
+              title="Clear search"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Category & Spectrum Filter Pills -->
+        <div class="flex flex-col gap-3 pt-1 border-t border-slate-800/80">
+          <div class="flex items-center gap-2 overflow-x-auto pb-1" id="category-filters">
+            <span class="text-xs font-semibold text-slate-400 shrink-0 mr-1">Domain:</span>
+          </div>
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1" id="spectrum-filters">
+              <span class="text-xs font-semibold text-slate-400 shrink-0 mr-1">Spectrum:</span>
+            </div>
+            <button
+              id="favorites-only-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:border-yellow-400/50 transition cursor-pointer flex items-center gap-1.5"
+            >
+              <span>★</span>
+              <span>Favorites Only</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Protocols Grid -->
+      <div id="protocols-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- Cards rendered dynamically by JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden glass-panel rounded-3xl p-10 text-center space-y-3">
+        <p class="text-lg font-bold text-white">No matching light therapy protocols found</p>
+        <p class="text-sm text-slate-400 max-w-md mx-auto">
+          Try clearing your search filter or selecting "All" across disease categories and spectrum bands.
+        </p>
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-yellow-400 text-slate-950 font-semibold text-sm hover:brightness-105 transition cursor-pointer"
+        >
+          Reset All Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Local History & Saved Favorites Log -->
+    <section class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-white">Local Session &amp; Protocol History</h3>
+          <p class="text-xs text-slate-400">Stored automatically in your browser (localStorage) — no server required</p>
+        </div>
+        <button
+          id="clear-history-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 hover:bg-rose-950/60 border border-slate-700/70 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 transition cursor-pointer"
+        >
+          Clear History
+        </button>
+      </div>
+      <div id="history-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 mt-12 py-6 px-4 text-center text-xs text-slate-400">
+    <p>
+      AI Lightning — 50 Light Therapy Protocols for Diseases • Photobiomodulation &amp; Medical Light Reference Tool
+    </p>
+  </footer>
+
+  <!-- Protocol Detail Modal -->
+  <div id="protocol-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 space-y-5 border border-yellow-400/35">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modal-id" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold gold-badge">#01</span>
+            <span id="modal-domain" class="px-2.5 py-0.5 rounded-full text-xs font-medium blue-badge">Neuro &amp; Mood</span>
+          </div>
+          <h4 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white mt-2">Condition Title</h4>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center cursor-pointer shrink-0"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-sm text-slate-300">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+        <button
+          id="modal-fav-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-700 bg-slate-900 hover:border-yellow-400 text-white transition cursor-pointer"
+        >
+          ★ Save to Favorites
+        </button>
+        <button
+          id="modal-load-timer-btn"
+          type="button"
+          class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-yellow-400 to-amber-400 text-slate-950 hover:brightness-105 transition cursor-pointer"
+        >
+          Load into Session Timer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * AI LIGHTNING — 50 LIGHT THERAPY PROTOCOLS FOR DISEASES
+     * Complete self-contained application data, advisor engine, timer, theme switcher,
+     * and localStorage persistence.
+     */
+
+    const PROTOCOLS = [
+      {
+        id: 1,
+        condition: "Seasonal Affective Disorder (SAD)",
+        domain: "Neuro & Mood",
+        spectrumBand: "Full-Spectrum / Blue-Enriched",
+        wavelength: "460–480nm Blue-Enriched / 10,000 Lux Bright White",
+        colorHex: "#38bdf8",
+        mechanism: "Stimulates intrinsically photosensitive retinal ganglion cells (ipRGCs) projecting to the suprachiasmatic nucleus (SCN) and monoamine mood pathways.",
+        parameters: "20–30 min morning within 60 min of waking • Daily • ~10,000 lux at 30–50 cm",
+        evidence: "Established Clinical First-Line Reference",
+        safety: "Avoid late-evening exposure; consult eye specialist if taking photosensitizing medications or managing bipolar mood shifts.",
+        defaultMinutes: 25,
+        keywords: ["sad", "seasonal", "depression", "winter blues", "mood", "morning"]
+      },
+      {
+        id: 2,
+        condition: "Circadian Rhythm Sleep-Wake Disorder",
+        domain: "Sleep & Circadian",
+        spectrumBand: "Blue / Full-Spectrum",
+        wavelength: "470–480nm Blue / Bright Morning Light",
+        colorHex: "#60a5fa",
+        mechanism: "Phase-advances or phase-delays the master circadian clock via melanopsin photopigment activation and timed melatonin suppression.",
+        parameters: "15–30 min anchored to target wake time • Daily • Low glare / diffused beam",
+        evidence: "Strong Clinical Sleep Medicine Reference",
+        safety: "Use amber/red-shifted lighting in the evening; avoid bright blue light 2–3 hours before desired sleep.",
+        defaultMinutes: 20,
+        keywords: ["circadian", "sleep wake", "jet lag", "delayed sleep", "melatonin", "clock"]
+      },
+      {
+        id: 3,
+        condition: "Chronic Insomnia & Sleep Latency",
+        domain: "Sleep & Circadian",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "630–660nm Red",
+        colorHex: "#ef4444",
+        mechanism: "Supports cellular ATP recovery without suppressing nocturnal melatonin; paired with morning bright light anchoring.",
+        parameters: "10–20 min evening relaxation window • 4–6x/week • 10–40 mW/cm²",
+        evidence: "Emerging Adjunctive PBM Reference",
+        safety: "Avoid staring directly into high-output LEDs; treat underlying sleep apnea or medical insomnia causes.",
+        defaultMinutes: 15,
+        keywords: ["insomnia", "trouble sleeping", "sleep", "restless", "night"]
+      },
+      {
+        id: 4,
+        condition: "Major Depressive Symptoms (Adjunctive)",
+        domain: "Neuro & Mood",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810nm Near-Infrared (Transcranial / Forehead)",
+        colorHex: "#9f1239",
+        mechanism: "Targets mitochondrial cytochrome c oxidase (CCO) in prefrontal cortex regions to support cerebral oxygenation and metabolic energy.",
+        parameters: "10–20 min • 3–5x/week • ~20–60 J/cm² site dose (research context)",
+        evidence: "Active Clinical Trial & Research Context",
+        safety: "Strictly adjunctive to psychiatric care; monitor mood closely and never discontinue prescribed antidepressants abruptly.",
+        defaultMinutes: 15,
+        keywords: ["depression", "depressive", "low mood", "prefrontal", "mood", "apathy"]
+      },
+      {
+        id: 5,
+        condition: "Plaque Psoriasis",
+        domain: "Dermatology",
+        spectrumBand: "Narrowband UV / Red",
+        wavelength: "311–313nm Narrowband UVB (or 633nm/830nm Adjunctive)",
+        colorHex: "#c084fc",
+        mechanism: "Modulates epidermal keratinocyte hyperproliferation and T-cell mediated local immune signaling in psoriatic plaques.",
+        parameters: "Clinically titrated seconds to few minutes • 2–3x/week under dermatology supervision",
+        evidence: "Gold-Standard Dermatologic Phototherapy (NB-UVB)",
+        safety: "Requires medical dosimetry and UV eye/genital shielding; cumulative UV exposure carries photoaging and skin cancer risk.",
+        defaultMinutes: 5,
+        keywords: ["psoriasis", "plaques", "scaly skin", "uvb", "autoimmune skin"]
+      },
+      {
+        id: 6,
+        condition: "Atopic Dermatitis / Eczema",
+        domain: "Dermatology",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "630nm Red & 830nm Near-Infrared",
+        colorHex: "#f43f5e",
+        mechanism: "Calms pro-inflammatory cytokines, reduces itch-associated local stress signaling, and supports stratum corneum barrier repair.",
+        parameters: "10–15 min • 3–5x/week • 20–50 mW/cm² non-thermal",
+        evidence: "Preclinical & Adjunctive Clinical Reference",
+        safety: "Apply on clean, dry skin; avoid direct exposure over open weeping lesions or infected skin without medical review.",
+        defaultMinutes: 12,
+        keywords: ["eczema", "atopic dermatitis", "itchy skin", "rash", "skin barrier"]
+      },
+      {
+        id: 7,
+        condition: "Acne Vulgaris (Inflammatory & Mild)",
+        domain: "Dermatology",
+        spectrumBand: "Blue / Red",
+        wavelength: "415nm Blue + 633nm Red",
+        colorHex: "#3b82f6",
+        mechanism: "415nm excites endogenous porphyrins in Cutibacterium acnes; 633nm reduces sebaceous inflammation and supports healing.",
+        parameters: "10–15 min • 3–4x/week • 30–60 mW/cm²",
+        evidence: "Well-Supported Light Therapy Application",
+        safety: "Wear protective goggles; avoid concurrent photosensitizing topical retinoids/medications if irritation occurs.",
+        defaultMinutes: 12,
+        keywords: ["acne", "pimples", "breakouts", "p. acnes", "blemishes", "oily skin"]
+      },
+      {
+        id: 8,
+        condition: "Vitiligo (Depigmented Patches)",
+        domain: "Dermatology",
+        spectrumBand: "Narrowband UV",
+        wavelength: "308nm Excimer / 311nm Narrowband UVB",
+        colorHex: "#a855f7",
+        mechanism: "Stimulates melanocyte precursor migration and proliferation from hair follicles into depigmented epidermis.",
+        parameters: "Dermatologist-guided incremental dose • 2–3x/week",
+        evidence: "Established Dermatologic Standard",
+        safety: "Requires dermatologic supervision, strict eye protection, and erythema tracking to prevent UV burns.",
+        defaultMinutes: 5,
+        keywords: ["vitiligo", "depigmentation", "white patches", "melanocytes", "nb-uvb"]
+      },
+      {
+        id: 9,
+        condition: "Diabetic Peripheral Neuropathy",
+        domain: "Neuro & Pain",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "830nm–890nm Near-Infrared",
+        colorHex: "#be123c",
+        mechanism: "Enhances local microcirculation, nitric oxide release, and peripheral nerve mitochondrial energy to ease paresthesia.",
+        parameters: "15–20 min per foot/limb • 3x/week • 4–10 J/cm²",
+        evidence: "Adjunctive Clinical & Rehabilitation Reference",
+        safety: "Inspect insensate feet daily for blisters or ulcers; maintain strict glycemic and podiatric care.",
+        defaultMinutes: 20,
+        keywords: ["neuropathy", "diabetic", "tingling", "numbness", "peripheral nerve", "feet"]
+      },
+      {
+        id: 10,
+        condition: "Chronic Diabetic & Venous Wound Healing",
+        domain: "Wound & Tissue",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "633nm–660nm Red & 810nm NIR",
+        colorHex: "#dc2626",
+        mechanism: "Accelerates fibroblast proliferation, angiogenesis, collagen synthesis, and granulation tissue remodeling.",
+        parameters: "8–15 min per wound bed • 3–5x/week • 2–6 J/cm²",
+        evidence: "Strong Photobiomodulation Tissue Repair Evidence",
+        safety: "Follow sterile wound care protocols; never use over suspected malignant tissue or untreated deep infection.",
+        defaultMinutes: 12,
+        keywords: ["wound", "ulcer", "diabetic foot", "tissue repair", "healing", "granulation"]
+      },
+      {
+        id: 11,
+        condition: "Knee Osteoarthritis & Joint Stiffness",
+        domain: "Musculoskeletal",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810nm–850nm Near-Infrared",
+        colorHex: "#991b1b",
+        mechanism: "Penetrates articular joint capsule to lower inflammatory prostaglandins/cytokines and support chondrocyte ATP output.",
+        parameters: "10–15 min around medial/lateral joint line • 3–5x/week • 6–12 J/cm²",
+        evidence: "Supported in Clinical PBM Guidelines for Knee OA",
+        safety: "Avoid direct irradiation over joint prostheses if local heating is felt; pair with joint-friendly movement.",
+        defaultMinutes: 15,
+        keywords: ["osteoarthritis", "knee", "joint pain", "stiffness", "arthritis", "cartilage"]
+      },
+      {
+        id: 12,
+        condition: "Mild Cognitive Impairment & Dementia Support",
+        domain: "Neuro & Mood",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810nm or 1064nm Near-Infrared (Pulsed 40 Hz)",
+        colorHex: "#881337",
+        mechanism: "Targets cytochrome c oxidase and 40 Hz gamma rhythm entrainment to support cerebral blood flow and synaptic metabolism.",
+        parameters: "15–25 min • 3–5x/week • Clinical/research protocol",
+        evidence: "Investigational / Clinical Research Context",
+        safety: "Use under medical/research guidance; not a standalone treatment for Alzheimer's or neurodegenerative disease.",
+        defaultMinutes: 20,
+        keywords: ["cognitive", "alzheimer", "dementia", "memory", "brain", "40hz", "gamma"]
+      },
+      {
+        id: 13,
+        condition: "Age-Related Macular Degeneration (Dry AMD)",
+        domain: "Ocular & Vision",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "670nm Deep Red (Low-Irradiance)",
+        colorHex: "#e11d48",
+        mechanism: "Supports retinal pigment epithelium (RPE) and photoreceptor mitochondrial energy metabolism under strict low-power limits.",
+        parameters: "Brief calibrated minutes (e.g., 3 min morning) • Low mW/cm² • Ophthalmologist oversight",
+        evidence: "Specialized Ocular PBM Research / Clinical Context",
+        safety: "CRITICAL: Only use ophthalmologist-approved low-irradiance devices; uncalibrated bright lights can harm the retina.",
+        defaultMinutes: 5,
+        keywords: ["macular degeneration", "amd", "retina", "vision", "eye", "670nm"]
+      },
+      {
+        id: 14,
+        condition: "Migraine & Episodic Headaches",
+        domain: "Neuro & Pain",
+        spectrumBand: "Green / Near-Infrared",
+        wavelength: "525–532nm Narrowband Green (or 810nm Temple PBM)",
+        colorHex: "#22c55e",
+        mechanism: "Narrowband green light reduces photophobia and cortical hyperexcitability; NIR temple PBM eases pericranial tension.",
+        parameters: "20–40 min in dim room (green) or 10 min temple (NIR) • As needed / 3x/week",
+        evidence: "Emerging Clinical & Neuromodulation Reference",
+        safety: "Discontinue if any light trigger worsens aura or headache; evaluate red-flag headaches urgently.",
+        defaultMinutes: 20,
+        keywords: ["migraine", "headache", "photophobia", "aura", "green light", "temple"]
+      },
+      {
+        id: 15,
+        condition: "Fibromyalgia & Widespread Myalgia",
+        domain: "Neuro & Pain",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "660nm Red & 850nm Near-Infrared",
+        colorHex: "#b91c1c",
+        mechanism: "Reduces peripheral nociceptor sensitization, improves local microcirculation, and supports muscle energy recovery.",
+        parameters: "10–15 min per tender region • 3–4x/week • Moderate fluence",
+        evidence: "Adjunctive Pain & Symptom Relief Reference",
+        safety: "Start with shorter durations to avoid post-exertional symptom flare-ups.",
+        defaultMinutes: 15,
+        keywords: ["fibromyalgia", "widespread pain", "tender points", "myalgia", "fatigue pain"]
+      },
+      {
+        id: 16,
+        condition: "Athletic Muscle Recovery & DOMS",
+        domain: "Musculoskeletal",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "660nm Red & 810–850nm Near-Infrared",
+        colorHex: "#ef4444",
+        mechanism: "Boosts skeletal muscle mitochondrial ATP synthesis, reduces oxidative stress markers, and clears post-exercise lactate/fatigue.",
+        parameters: "10–15 min pre- or post-workout • 3–5x/week • 20–60 J/cm² across muscle belly",
+        evidence: "Strong Sports Medicine & Ergogenic PBM Evidence",
+        safety: "Avoid excessive doses immediately before maximal strength tests if local fatigue occurs.",
+        defaultMinutes: 12,
+        keywords: ["muscle recovery", "doms", "soreness", "athletic", "workout", "performance"]
+      },
+      {
+        id: 17,
+        condition: "Hypertrophic Scars & Thermal Burn Remodeling",
+        domain: "Wound & Tissue",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "633nm Red & 830nm Near-Infrared",
+        colorHex: "#f87171",
+        mechanism: "Balances collagen I/III deposition, limits excessive myofibroblast contraction, and improves scar pliability and erythema.",
+        parameters: "10–15 min • 3x/week • 4–8 J/cm²",
+        evidence: "Clinical Dermatology & Burn Rehab Reference",
+        safety: "Wait until acute wound closure is verified by a clinician; protect new skin from UV sunlight.",
+        defaultMinutes: 12,
+        keywords: ["scar", "burn", "keloid", "remodeling", "tissue", "skin healing"]
+      },
+      {
+        id: 18,
+        condition: "Androgenetic Alopecia & Hair Thinning",
+        domain: "Dermatology",
+        spectrumBand: "Red",
+        wavelength: "650–660nm Red",
+        colorHex: "#e11d48",
+        mechanism: "Prolongs the anagen (growth) phase of hair follicles and increases perifollicular blood flow and cellular proliferation.",
+        parameters: "15–25 min • Every other day (3–4x/week) • 10–20 J/cm² scalp dose",
+        evidence: "FDA-Cleared Low-Level Laser/LED Hair Reference",
+        safety: "Consistent multi-month use (12–24 weeks) is typically evaluated; rule out underlying hormonal/nutritional causes.",
+        defaultMinutes: 20,
+        keywords: ["alopecia", "hair loss", "hair thinning", "balding", "follicles", "scalp"]
+      },
+      {
+        id: 19,
+        condition: "Neonatal Hyperbilirubinemia (Jaundice Context)",
+        domain: "Specialty & Metabolic",
+        spectrumBand: "Blue",
+        wavelength: "450–475nm Narrowband Blue",
+        colorHex: "#0284c7",
+        mechanism: "Photoisomerizes unconjugated bilirubin into water-soluble isomers (lumirubin) for biliary and renal excretion.",
+        parameters: "Hospital/neonatologist-controlled continuous or intermittent phototherapy",
+        evidence: "Standard Hospital Pediatric Care (Medical Supervision Required)",
+        safety: "CRITICAL: Hospital/clinical protocol only—never attempt home LED treatment for infant jaundice; requires eye shields and temperature/hydration monitoring.",
+        defaultMinutes: 30,
+        keywords: ["jaundice", "neonatal", "bilirubin", "newborn", "infant", "blue light"]
+      },
+      {
+        id: 20,
+        condition: "Chronic Low Back Pain",
+        domain: "Musculoskeletal",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810–905nm Near-Infrared / Laser-LED PBM",
+        colorHex: "#991b1b",
+        mechanism: "Reduces paraspinal muscle spasm, modulates dorsal horn pain signaling, and improves localized tissue oxygenation.",
+        parameters: "12–20 min along lumbar paraspinals • 3–5x/week • 6–15 J/cm²",
+        evidence: "Supported in Clinical Musculoskeletal PBM Reviews",
+        safety: "Combine with physical therapy and core stabilization; seek urgent care for neurological red flags.",
+        defaultMinutes: 15,
+        keywords: ["back pain", "lumbar", "lower back", "spine", "sciatica", "paraspinal"]
+      },
+      {
+        id: 21,
+        condition: "Tendinopathy & Tendonitis (Achilles / Rotator Cuff)",
+        domain: "Musculoskeletal",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810–830nm Near-Infrared",
+        colorHex: "#b91c1c",
+        mechanism: "Stimulates tenocyte collagen alignment and reduces tendon sheath inflammation without thermal tissue stress.",
+        parameters: "8–12 min over tendon • 3x/week • 4–8 J/cm²",
+        evidence: "Clinical Rehabilitation & Tendon PBM Reference",
+        safety: "Pair with progressive eccentric loading exercises; avoid abrupt high-impact tendon loading.",
+        defaultMinutes: 10,
+        keywords: ["tendonitis", "tendinopathy", "achilles", "rotator cuff", "tendon", "shoulder"]
+      },
+      {
+        id: 22,
+        condition: "Carpal Tunnel Syndrome (Mild–Moderate)",
+        domain: "Neuro & Pain",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810–850nm Near-Infrared",
+        colorHex: "#dc2626",
+        mechanism: "Reduces median nerve sheath inflammation and perineural edema while supporting nerve conduction recovery.",
+        parameters: "10–15 min over volar wrist & carpal tunnel • 3–5x/week • 5–10 J/cm²",
+        evidence: "Adjunctive Clinical & Hand Therapy Reference",
+        safety: "Combine with ergonomic wrist positioning; severe motor weakness or atrophy warrants surgical evaluation.",
+        defaultMinutes: 12,
+        keywords: ["carpal tunnel", "wrist pain", "median nerve", "hand tingling", "numb fingers"]
+      },
+      {
+        id: 23,
+        condition: "Dry Eye Disease & Meibomian Gland Support",
+        domain: "Ocular & Vision",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "630–660nm Red / Gentle Eyelid Warmth-PBM",
+        colorHex: "#f43f5e",
+        mechanism: "Supports meibomian gland lipid secretion and eyelid margin microcirculation when safely applied externally.",
+        parameters: "5–10 min with eyes closed • 3–4x/week • Low-intensity per clinician guidance",
+        evidence: "Emerging Ocular Surface & Eyelid PBM Reference",
+        safety: "Keep eyelids closed; avoid excessive heat on the eye surface and consult an optometrist/ophthalmologist.",
+        defaultMinutes: 8,
+        keywords: ["dry eye", "meibomian", "tear film", "gritty eyes", "eyelid", "ocular"]
+      },
+      {
+        id: 24,
+        condition: "Raynaud's Phenomenon (Cold-Induced Vasospasm)",
+        domain: "Vascular & Autoimmune",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "830–850nm Near-Infrared",
+        colorHex: "#9f1239",
+        mechanism: "Promotes endothelial nitric oxide release and digital microvascular dilation to counter vasospastic episodes.",
+        parameters: "10–15 min on hands/digits • 3–4x/week • Gentle non-burning irradiance",
+        evidence: "Adjunctive Microvascular PBM Reference",
+        safety: "Screen for underlying systemic autoimmune conditions (e.g., scleroderma/lupus); keep extremities warm.",
+        defaultMinutes: 12,
+        keywords: ["raynaud", "cold fingers", "cold toes", "vasospasm", "circulation", "fingers turning white"]
+      },
+      {
+        id: 25,
+        condition: "Rosacea & Facial Erythema",
+        domain: "Dermatology",
+        spectrumBand: "Red / Yellow",
+        wavelength: "590nm Amber-Yellow & 630nm Red",
+        colorHex: "#eab308",
+        mechanism: "Calms neurovascular reactivity, reduces facial flushing/redness, and strengthens epidermal barrier tolerance.",
+        parameters: "8–12 min • 2–3x/week • Low-fluence non-heating mode",
+        evidence: "Dermatologic Adjunctive Reference",
+        safety: "Heat can trigger rosacea flares—use low-heat LED settings and identify personal triggers (spicy food, sun, alcohol).",
+        defaultMinutes: 10,
+        keywords: ["rosacea", "redness", "flushing", "facial redness", "capillaries", "sensitive skin"]
+      },
+      {
+        id: 26,
+        condition: "Temporomandibular Joint (TMJ) Dysfunction",
+        domain: "Musculoskeletal",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810–850nm Near-Infrared",
+        colorHex: "#991b1b",
+        mechanism: "Relaxes masseter/temporalis muscle trigger points and reduces temporomandibular joint capsule inflammation.",
+        parameters: "8–12 min pre-auricular / jaw joint • 3x/week • 4–8 J/cm²",
+        evidence: "Supported in Dental & Orofacial PBM Studies",
+        safety: "Avoid high-power thermal beams near eyes; pair with jaw mobility and dental evaluation.",
+        defaultMinutes: 10,
+        keywords: ["tmj", "jaw pain", "clicking jaw", "bruxism", "clenching", "temporomandibular"]
+      },
+      {
+        id: 27,
+        condition: "Plantar Fasciitis & Heel Pain",
+        domain: "Musculoskeletal",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810–905nm Near-Infrared",
+        colorHex: "#b91c1c",
+        mechanism: "Targets plantar fascia insertion inflammation and supports localized connective tissue repair.",
+        parameters: "10–15 min on medial heel & arch • 3–4x/week • 6–10 J/cm²",
+        evidence: "Clinical Podiatry & Rehab PBM Reference",
+        safety: "Combine with calf stretching and supportive footwear.",
+        defaultMinutes: 12,
+        keywords: ["plantar fasciitis", "heel pain", "foot pain", "morning heel", "fascia"]
+      },
+      {
+        id: 28,
+        condition: "Post-Concussion / Mild TBI Recovery Support",
+        domain: "Neuro & Mood",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810nm Near-Infrared (Transcranial)",
+        colorHex: "#881337",
+        mechanism: "Supports injured neuronal mitochondria, cerebral perfusion, and neuroinflammatory resolution in post-concussion care.",
+        parameters: "15–20 min • 3x/week • Neuro-rehabilitation supervised",
+        evidence: "Active Clinical & Military/Sports TBI Research",
+        safety: "Requires medical evaluation after head trauma; discontinue if dizziness or headache increases.",
+        defaultMinutes: 15,
+        keywords: ["concussion", "tbi", "traumatic brain injury", "post concussion", "brain fog"]
+      },
+      {
+        id: 29,
+        condition: "Oral Mucositis (Cancer Therapy Support)",
+        domain: "Wound & Tissue",
+        spectrumBand: "Red",
+        wavelength: "633–660nm Red",
+        colorHex: "#ef4444",
+        mechanism: "Reduces oral mucosal ulceration severity, pain scores, and inflammation during radiation or chemotherapy.",
+        parameters: "Intraoral/extraoral oncology protocol • 3–5x/week • Oncology team guided",
+        evidence: "MASCC/ISOO Clinical Oncology Supportive Care Guideline",
+        safety: "Must be coordinated with the patient's oncology team using sterile/clinical protocols.",
+        defaultMinutes: 10,
+        keywords: ["mucositis", "mouth sores", "chemotherapy", "radiation", "oral ulcer"]
+      },
+      {
+        id: 30,
+        condition: "Frozen Shoulder (Adhesive Capsulitis)",
+        domain: "Musculoskeletal",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810–850nm Near-Infrared",
+        colorHex: "#991b1b",
+        mechanism: "Eases capsular joint inflammation and pain to enable progressive glenohumeral range-of-motion exercises.",
+        parameters: "12–15 min anterior/posterior shoulder • 3–4x/week • 6–12 J/cm²",
+        evidence: "Physical Therapy & PBM Reference",
+        safety: "Coordinate with physical therapy stretching sessions.",
+        defaultMinutes: 15,
+        keywords: ["frozen shoulder", "adhesive capsulitis", "stiff shoulder", "shoulder pain"]
+      },
+      {
+        id: 31,
+        condition: "Neck Pain & Cervical Radiculopathy Support",
+        domain: "Musculoskeletal",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810–850nm Near-Infrared",
+        colorHex: "#b91c1c",
+        mechanism: "Reduces cervical muscle guarding and localized nerve root irritation.",
+        parameters: "10–15 min along cervical spine • 3–5x/week • 6–10 J/cm²",
+        evidence: "Clinical Pain & Rehab PBM Reference",
+        safety: "Seek medical assessment if progressive arm weakness or myelopathy signs occur.",
+        defaultMinutes: 12,
+        keywords: ["neck pain", "cervical", "stiff neck", "radiculopathy", "upper trapezius"]
+      },
+      {
+        id: 32,
+        condition: "Lymphedema (Adjunctive Limb Support)",
+        domain: "Vascular & Autoimmune",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "830–905nm Near-Infrared",
+        colorHex: "#9f1239",
+        mechanism: "Supports lymphatic vessel contractility, microcirculation, and tissue softening alongside compression/drainage.",
+        parameters: "15–20 min along lymphatic pathways • 3x/week • Specialist guided",
+        evidence: "Emerging Adjunctive Lymphedema Reference",
+        safety: "Use alongside compression garments and complete decongestive therapy; monitor for cellulitis.",
+        defaultMinutes: 15,
+        keywords: ["lymphedema", "swelling", "lymphatic", "arm swelling", "leg swelling"]
+      },
+      {
+        id: 33,
+        condition: "Photoaging, Fine Lines & Collagen Support",
+        domain: "Dermatology",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "633nm Red + 830nm Near-Infrared",
+        colorHex: "#facc15",
+        mechanism: "Stimulates dermal fibroblast procollagen synthesis, elastin organization, and microcirculatory radiance.",
+        parameters: "10–15 min • 3x/week • 15–40 J/cm² cosmetic/dermal range",
+        evidence: "Well-Established Aesthetic & Dermal PBM Reference",
+        safety: "Daily broad-spectrum sunscreen remains essential to prevent ongoing UV photoaging.",
+        defaultMinutes: 12,
+        keywords: ["anti aging", "wrinkles", "fine lines", "collagen", "photoaging", "skin rejuvenation"]
+      },
+      {
+        id: 34,
+        condition: "Herpes Simplex / Cold Sore Prodrome Support",
+        domain: "Wound & Tissue",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "660nm or 810nm PBM",
+        colorHex: "#dc2626",
+        mechanism: "Reduces local lesion inflammation, pain, and healing time when applied early in the prodromal/vesicular stage.",
+        parameters: "5–10 min at early tingling stage • 2–3x/day for 2–3 days",
+        evidence: "Adjunctive Antiviral/Healing PBM Reference",
+        safety: "Sanitize device tip/window carefully; discuss systemic antivirals with a clinician if outbreaks are frequent.",
+        defaultMinutes: 8,
+        keywords: ["cold sore", "herpes simplex", "lip sore", "blister", "prodrome"]
+      },
+      {
+        id: 35,
+        condition: "Shift-Work Sleep Disorder & Alertness",
+        domain: "Sleep & Circadian",
+        spectrumBand: "Blue / Full-Spectrum",
+        wavelength: "465–480nm Blue-Enriched Light",
+        colorHex: "#38bdf8",
+        mechanism: "Boosts acute alertness, vigilance, and reaction time during night shifts while timing light exposure to protect post-shift sleep.",
+        parameters: "15–30 min early in shift • Avoid bright light on commute home if sleeping right after",
+        evidence: "Occupational & Circadian Health Reference",
+        safety: "Use blue-blocking glasses on the morning commute home after night shifts.",
+        defaultMinutes: 20,
+        keywords: ["shift work", "night shift", "alertness", "fatigue", "sleepiness", "circadian"]
+      },
+      {
+        id: 36,
+        condition: "Rheumatoid Arthritis (Adjunctive Joint Relief)",
+        domain: "Musculoskeletal",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810–850nm Near-Infrared",
+        colorHex: "#991b1b",
+        mechanism: "Lowers local synovial inflammatory mediators and joint pain as an adjunct to disease-modifying therapy.",
+        parameters: "10–15 min per affected small/medium joint • 3x/week • Low-moderate dose",
+        evidence: "Adjunctive Pain/Inflammation Reference",
+        safety: "Never replace DMARDs or rheumatology care; avoid actively hot/acutely flared joints if uncomfortable.",
+        defaultMinutes: 12,
+        keywords: ["rheumatoid arthritis", "inflammatory arthritis", "joint swelling", "synovitis"]
+      },
+      {
+        id: 37,
+        condition: "Post-Surgical Incision & Tissue Recovery",
+        domain: "Wound & Tissue",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "633nm Red & 830nm Near-Infrared",
+        colorHex: "#ef4444",
+        mechanism: "Supports cellular energy, reduces postoperative bruising/edema, and promotes orderly wound closure.",
+        parameters: "10–15 min per incision area • 3–5x/week • Surgeon-approved timing",
+        evidence: "Perioperative & Plastic/Reconstructive PBM Reference",
+        safety: "Obtain surgeon clearance first; keep dressings clean and avoid direct pressure on fresh sutures.",
+        defaultMinutes: 12,
+        keywords: ["surgery", "post surgical", "incision", "bruising", "swelling", "recovery"]
+      },
+      {
+        id: 38,
+        condition: "Chronic Sinus & Nasal Congestion Support",
+        domain: "Specialty & Metabolic",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "660nm Red & 810nm Near-Infrared (Intranasal / Paranasal)",
+        colorHex: "#f43f5e",
+        mechanism: "Reduces nasal mucosal edema and localized inflammatory signaling in rhinosinusitis.",
+        parameters: "5–10 min • 1–2x/day during symptomatic periods • Low power",
+        evidence: "Emerging Rhinologic PBM Reference",
+        safety: "Use only clean, purpose-built intranasal/paranasal applicators; evaluate persistent sinus infection or fever.",
+        defaultMinutes: 8,
+        keywords: ["sinus", "sinusitis", "nasal congestion", "stuffy nose", "rhinitis"]
+      },
+      {
+        id: 39,
+        condition: "Perimenopausal / Menopausal Mood & Sleep Support",
+        domain: "Sleep & Circadian",
+        spectrumBand: "Blue / Full-Spectrum",
+        wavelength: "Morning Bright Full-Spectrum Light",
+        colorHex: "#fde047",
+        mechanism: "Supports circadian rhythm stability, morning energy, and mood resilience during hormonal transitions.",
+        parameters: "20–30 min each morning • Daily • 5,000–10,000 lux reference",
+        evidence: "Clinical Mood & Circadian Reference",
+        safety: "Discuss vasomotor symptoms, sleep disturbances, and hormone options with a healthcare provider.",
+        defaultMinutes: 25,
+        keywords: ["menopause", "perimenopause", "mood swings", "sleep", "hormonal", "morning light"]
+      },
+      {
+        id: 40,
+        condition: "Parkinson's Disease Motor/Non-Motor Research",
+        domain: "Neuro & Mood",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "670nm–810nm Near-Infrared (Transcranial / Abdominal / Systemic)",
+        colorHex: "#881337",
+        mechanism: "Investigates mitochondrial bioenergetics, neuroprotection, and gut-brain axis signaling in Parkinson's models and trials.",
+        parameters: "Research/clinical trial protocols • 3–5x/week",
+        evidence: "Investigational Clinical Trial Context",
+        safety: "Strictly investigational; maintain neurologist-prescribed dopaminergic therapy and fall precautions.",
+        defaultMinutes: 20,
+        keywords: ["parkinson", "tremor", "bradykinesia", "neurodegenerative", "dopamine"]
+      },
+      {
+        id: 41,
+        condition: "Fracture & Bone Stress Healing Support",
+        domain: "Musculoskeletal",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810–830nm Near-Infrared",
+        colorHex: "#991b1b",
+        mechanism: "Stimulates osteoblast activity, angiogenesis, and callus mineralization during bone repair.",
+        parameters: "10–15 min over fracture site • 3–5x/week • Orthopedic guided",
+        evidence: "Preclinical & Adjunctive Orthopedic PBM Reference",
+        safety: "Follow orthopedic immobilization, weight-bearing, and imaging follow-up instructions.",
+        defaultMinutes: 15,
+        keywords: ["fracture", "stress fracture", "bone healing", "osteoblast", "bone"]
+      },
+      {
+        id: 42,
+        condition: "Chronic Pelvic / Urologic Pain Support",
+        domain: "Neuro & Pain",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "810–850nm Near-Infrared",
+        colorHex: "#b91c1c",
+        mechanism: "Helps relax hypertonic pelvic floor musculature and calm localized neurogenic pain pathways.",
+        parameters: "10–15 min external perineal/suprapubic • 3x/week • Pelvic specialist guided",
+        evidence: "Adjunctive Chronic Pain & Pelvic Rehab Reference",
+        safety: "Rule out infection or urologic/gynecologic pathology with a specialist first.",
+        defaultMinutes: 12,
+        keywords: ["pelvic pain", "chronic pain", "pelvic floor", "prostatitis", "interstitial"]
+      },
+      {
+        id: 43,
+        condition: "Metabolic & Insulin Sensitivity Research Context",
+        domain: "Specialty & Metabolic",
+        spectrumBand: "Red",
+        wavelength: "670nm Deep Red (Morning Whole-Body/Back)",
+        colorHex: "#ef4444",
+        mechanism: "Investigates mitochondrial shifts that may reduce post-prandial glucose spikes when applied in the morning.",
+        parameters: "15 min morning exposure • Research/metabolic reference",
+        evidence: "Early Human Metabolic Study Context",
+        safety: "Not a replacement for nutrition, physical activity, or diabetes medications; monitor blood glucose if diabetic.",
+        defaultMinutes: 15,
+        keywords: ["metabolic", "glucose", "blood sugar", "insulin", "mitochondria", "670nm"]
+      },
+      {
+        id: 44,
+        condition: "Subacute Whiplash & Sprain Recovery",
+        domain: "Musculoskeletal",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "660nm Red & 830nm Near-Infrared",
+        colorHex: "#dc2626",
+        mechanism: "Reduces ligament/soft-tissue swelling, micro-hemorrhage resolution time, and localized pain.",
+        parameters: "10–15 min • 3–4x/week • 5–10 J/cm²",
+        evidence: "Sports & Trauma Rehabilitation PBM Reference",
+        safety: "Ensure cervical/structural imaging and medical clearance after motor-vehicle or impact trauma.",
+        defaultMinutes: 12,
+        keywords: ["whiplash", "sprain", "ligament", "neck sprain", "ankle sprain", "trauma"]
+      },
+      {
+        id: 45,
+        condition: "Oral Lichen Planus & Aphthous Stomatitis",
+        domain: "Wound & Tissue",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "630–660nm Red or 810nm PBM",
+        colorHex: "#e11d48",
+        mechanism: "Modulates local mucosal immune inflammation and accelerates epithelial healing of painful oral lesions.",
+        parameters: "Brief targeted doses • 2–3x/week • Dental/oral medicine guided",
+        evidence: "Clinical Oral Medicine PBM Reference",
+        safety: "Oral lichen planus requires periodic oral specialist surveillance.",
+        defaultMinutes: 8,
+        keywords: ["lichen planus", "canker sore", "aphthous", "mouth ulcer", "oral"]
+      },
+      {
+        id: 46,
+        condition: "Autism Spectrum Sensory & Sleep Support (Adjunctive)",
+        domain: "Neuro & Mood",
+        spectrumBand: "Blue / Red",
+        wavelength: "Morning Bright Light (Circadian) or Low-Glare Red/NIR",
+        colorHex: "#38bdf8",
+        mechanism: "Supports sleep-wake regularity and calm sensory environments tailored to individual sensory tolerance.",
+        parameters: "Individualized short sessions • Caregiver & clinician guided",
+        evidence: "Adjunctive Sleep & Sensory Environment Reference",
+        safety: "Respect sensory sensitivities—never force bright or flashing light on an uncomfortable child or adult.",
+        defaultMinutes: 15,
+        keywords: ["autism", "sensory", "sleep", "circadian", "neurodivergent"]
+      },
+      {
+        id: 47,
+        condition: "Hypothyroid Fatigue & Energy Support (Adjunctive)",
+        domain: "Specialty & Metabolic",
+        spectrumBand: "Near-Infrared (NIR)",
+        wavelength: "830nm Near-Infrared (Anterior Neck / Thyroid Research)",
+        colorHex: "#9f1239",
+        mechanism: "Studied in clinical trials for supporting thyroid peroxidase activity and reducing fatigue in autoimmune thyroiditis.",
+        parameters: "Clinical protocol (e.g., 10 sessions over weeks) • Endocrinologist supervised",
+        evidence: "Clinical Trial Context (Requires Endocrine Oversight)",
+        safety: "Never alter levothyroxine/thyroid medication doses without endocrinology lab monitoring and approval.",
+        defaultMinutes: 10,
+        keywords: ["thyroid", "hypothyroid", "hashimoto", "fatigue", "energy", "metabolism"]
+      },
+      {
+        id: 48,
+        condition: "Chronic Venous Insufficiency & Leg Heaviness",
+        domain: "Vascular & Autoimmune",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "660nm Red & 850nm Near-Infrared",
+        colorHex: "#b91c1c",
+        mechanism: "Supports microcirculatory tone and tissue oxygenation alongside elevation and compression therapy.",
+        parameters: "15 min along lower legs • 3x/week",
+        evidence: "Adjunctive Vascular & Tissue Reference",
+        safety: "Evaluate unilateral calf swelling/pain promptly to rule out deep vein thrombosis (DVT).",
+        defaultMinutes: 15,
+        keywords: ["venous", "leg heaviness", "varicose", "circulation", "leg swelling"]
+      },
+      {
+        id: 49,
+        condition: "Attention & Executive Focus Support",
+        domain: "Neuro & Mood",
+        spectrumBand: "Blue / Near-Infrared",
+        wavelength: "470nm Morning Light or 810nm Frontal PBM",
+        colorHex: "#60a5fa",
+        mechanism: "Enhances daytime arousal, working memory network readiness, and sustained attention.",
+        parameters: "15–20 min morning/daytime • 3–5x/week",
+        evidence: "Cognitive & Circadian Performance Reference",
+        safety: "Avoid evening blue light so nighttime sleep architecture is preserved.",
+        defaultMinutes: 15,
+        keywords: ["focus", "attention", "concentration", "executive function", "adhd", "alert"]
+      },
+      {
+        id: 50,
+        condition: "Generalized Cellular Longevity & Recovery Baseline",
+        domain: "Wound & Tissue",
+        spectrumBand: "Red / Near-Infrared",
+        wavelength: "660nm Red + 850nm Near-Infrared (Biphasic)",
+        colorHex: "#facc15",
+        mechanism: "Combines superficial dermal/vascular red light with deeper tissue NIR to support mitochondrial efficiency and redox balance.",
+        parameters: "10–15 min • 3–4x/week • Biphasic ~15–40 J/cm² reference",
+        evidence: "Foundational Photobiomodulation Reference",
+        safety: "Follow the Arndt-Schulz / biphasic dose rule: more light or longer time is not always better.",
+        defaultMinutes: 15,
+        keywords: ["longevity", "recovery", "mitochondria", "red light", "near infrared", "wellness", "cellular"]
+      }
+    ];
+
+    const DOMAINS = [
+      "All",
+      "Neuro & Mood",
+      "Dermatology",
+      "Musculoskeletal",
+      "Sleep & Circadian",
+      "Wound & Tissue",
+      "Neuro & Pain",
+      "Ocular & Vision",
+      "Vascular & Autoimmune",
+      "Specialty & Metabolic"
+    ];
+
+    const SPECTRUM_BANDS = [
+      "All",
+      "Red / Near-Infrared",
+      "Near-Infrared (NIR)",
+      "Red",
+      "Blue / Full-Spectrum",
+      "Blue",
+      "Blue / Red",
+      "Narrowband UV / Red",
+      "Narrowband UV",
+      "Green / Near-Infrared",
+      "Red / Yellow"
+    ];
+
+    // Application State
+    const STORAGE_KEY = "ai_lightning_50_state_v1";
+    let state = {
+      searchQuery: "",
+      selectedDomain: "All",
+      selectedSpectrum: "All",
+      favoritesOnly: false,
+      eyeFriendly: false,
+      favorites: [1, 11, 16],
+      completedSessions: 0,
+      history: [],
+      activeProtocolId: 1,
+      timerMinutes: 25,
+      secondsRemaining: 25 * 60,
+      isRunning: false,
+      pulseMode: "Continuous (CW)",
+      audioCue: true
+    };
+
+    let timerInterval = null;
+    let audioCtx = null;
+
+    // Load persisted state safely
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            // Always start timer paused on page load
+            isRunning: false
+          };
+          const mins = Math.max(1, Math.min(120, Number(state.timerMinutes) || 15));
+          state.timerMinutes = mins;
+          state.secondsRemaining = mins * 60;
+        }
+      } catch (err) {
+        console.warn("Could not load state from localStorage:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          favorites: state.favorites,
+          completedSessions: state.completedSessions,
+          history: state.history.slice(0, 24),
+          eyeFriendly: state.eyeFriendly,
+          activeProtocolId: state.activeProtocolId,
+          timerMinutes: state.timerMinutes,
+          pulseMode: state.pulseMode,
+          audioCue: state.audioCue
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (err) {
+        console.warn("Could not save state to localStorage:", err);
+      }
+    }
+
+    // Toast notification (no alert() or confirm())
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const borderColor = type === "success"
+        ? "border-emerald-400/50 text-emerald-100"
+        : type === "warning"
+        ? "border-amber-400/50 text-amber-100"
+        : "border-sky-400/50 text-slate-100";
+
+      toast.className = `pointer-events-auto glass-panel border ${borderColor} rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium shadow-xl transition-all duration-300`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    // Synthesized Web Audio chime cue (no external audio files)
+    function playChimeCue() {
+      if (!state.audioCue) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 harmonic chime
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.18);
+
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + idx * 0.18 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.18 + 0.55);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + idx * 0.18);
+          osc.stop(audioCtx.currentTime + idx * 0.18 + 0.6);
+        });
+      } catch (e) {
+        console.warn("Audio cue unavailable:", e);
+      }
+    }
+
+    // Theme application
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const label = document.getElementById("theme-label");
+      const icon = document.getElementById("theme-icon");
+
+      if (state.eyeFriendly) {
+        htmlEl.classList.add("eye-friendly");
+        label.textContent = "Dark Glass Mode";
+        icon.className = "w-3.5 h-3.5 rounded-full bg-yellow-400 inline-block ring-2 ring-yellow-300/30";
+      } else {
+        htmlEl.classList.remove("eye-friendly");
+        label.textContent = "Eye-Friendly Mode";
+        icon.className = "w-3.5 h-3.5 rounded-full bg-emerald-400 inline-block ring-2 ring-emerald-300/30";
+      }
+    }
+
+    function formatId(id) {
+      return "#" + String(id).padStart(2, "0");
+    }
+
+    function getProtocolById(id) {
+      return PROTOCOLS.find((p) => p.id === Number(id)) || PROTOCOLS[0];
+    }
+
+    function toggleFavorite(id) {
+      const numId = Number(id);
+      const idx = state.favorites.indexOf(numId);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast(`Removed ${formatId(numId)} from favorites`);
+      } else {
+        state.favorites.push(numId);
+        showToast(`Saved ${formatId(numId)} to favorites`, "success");
+      }
+      saveState();
+      updateStats();
+      renderCatalog();
+      renderHistory();
+      updateModalFavButton(numId);
+    }
+
+    function addHistoryEntry(actionText, protocol) {
+      const entry = {
+        id: Date.now() + Math.random(),
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        date: new Date().toLocaleDateString([], { month: "short", day: "numeric" }),
+        action: actionText,
+        protocolId: protocol.id,
+        condition: protocol.condition,
+        wavelength: protocol.wavelength
+      };
+      state.history.unshift(entry);
+      state.history = state.history.slice(0, 24);
+      saveState();
+      renderHistory();
+    }
+
+    function updateStats() {
+      document.getElementById("stat-favorites").textContent = state.favorites.length;
+      document.getElementById("stat-sessions").textContent = state.completedSessions;
+    }
+
+    // Render Filter Pills
+    function renderFilters() {
+      const catContainer = document.getElementById("category-filters");
+      const specContainer = document.getElementById("spectrum-filters");
+
+      catContainer.innerHTML = `<span class="text-xs font-semibold text-slate-400 shrink-0 mr-1">Domain:</span>`;
+      DOMAINS.forEach((domain) => {
+        const active = state.selectedDomain === domain;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition cursor-pointer ${
+          active
+            ? "bg-yellow-400 text-slate-950 shadow-sm"
+            : "bg-slate-900/70 text-slate-300 border border-slate-700/60 hover:border-yellow-400/50"
+        }`;
+        btn.textContent = domain;
+        btn.addEventListener("click", () => {
+          state.selectedDomain = domain;
+          renderFilters();
+          renderCatalog();
+        });
+        catContainer.appendChild(btn);
+      });
+
+      specContainer.innerHTML = `<span class="text-xs font-semibold text-slate-400 shrink-0 mr-1">Spectrum:</span>`;
+      SPECTRUM_BANDS.forEach((band) => {
+        const active = state.selectedSpectrum === band;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition cursor-pointer ${
+          active
+            ? "bg-sky-400 text-slate-950 shadow-sm"
+            : "bg-slate-900/70 text-slate-300 border border-slate-700/60 hover:border-sky-400/50"
+        }`;
+        btn.textContent = band;
+        btn.addEventListener("click", () => {
+          state.selectedSpectrum = band;
+          renderFilters();
+          renderCatalog();
+        });
+        specContainer.appendChild(btn);
+      });
+
+      const favBtn = document.getElementById("favorites-only-btn");
+      if (state.favoritesOnly) {
+        favBtn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 border border-amber-300 transition cursor-pointer flex items-center gap-1.5";
+      } else {
+        favBtn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:border-yellow-400/50 transition cursor-pointer flex items-center gap-1.5";
+      }
+    }
+
+    // Filter Protocols
+    function getFilteredProtocols() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return PROTOCOLS.filter((p) => {
+        if (state.selectedDomain !== "All" && p.domain !== state.selectedDomain) return false;
+        if (state.selectedSpectrum !== "All" && p.spectrumBand !== state.selectedSpectrum) return false;
+        if (state.favoritesOnly && !state.favorites.includes(p.id)) return false;
+        if (q) {
+          const haystack = [
+            formatId(p.id),
+            String(p.id),
+            p.condition,
+            p.domain,
+            p.spectrumBand,
+            p.wavelength,
+            p.mechanism,
+            p.parameters,
+            p.evidence,
+            ...(p.keywords || [])
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    // Render 50 Protocols Catalog Grid
+    function renderCatalog() {
+      const grid = document.getElementById("protocols-grid");
+      const emptyState = document.getElementById("empty-state");
+      const countEl = document.getElementById("visible-count");
+      const filtered = getFilteredProtocols();
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = "";
+
+      filtered.forEach((p) => {
+        const isFav = state.favorites.includes(p.id);
+        const card = document.createElement("article");
+        card.className = "protocol-card rounded-2xl p-5 flex flex-col justify-between gap-4";
+
+        card.innerHTML = `
+          <div class="space-y-3">
+            <!-- Top Row: Protocol ID, Domain, Favorite Star -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold gold-badge">
+                  ${formatId(p.id)}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium blue-badge">
+                  ${p.domain}
+                </span>
+              </div>
+              <button
+                type="button"
+                data-fav-id="${p.id}"
+                class="fav-toggle-btn w-8 h-8 rounded-xl flex items-center justify-center border transition cursor-pointer ${
+                  isFav
+                    ? "bg-yellow-400/20 border-yellow-400/60 text-yellow-300"
+                    : "bg-slate-900/60 border-slate-700/60 text-slate-400 hover:text-yellow-300"
+                }"
+                title="${isFav ? "Remove from favorites" : "Add to favorites"}"
+                aria-label="Toggle favorite for ${p.condition}"
+              >
+                ${isFav ? "★" : "☆"}
+              </button>
+            </div>
+
+            <!-- Condition Title -->
+            <h4 class="text-base sm:text-lg font-bold text-white leading-snug">
+              ${p.condition}
+            </h4>
+
+            <!-- Spectrum & Wavelength Swatch -->
+            <div class="rounded-xl bg-slate-950/65 border border-slate-800/80 p-3 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full shrink-0 ring-1 ring-white/25" style="background-color: ${p.colorHex};"></span>
+                <span class="text-xs font-semibold text-yellow-300 font-mono truncate">${p.wavelength}</span>
+              </div>
+              <div class="text-[11px] text-slate-400">
+                Band: <span class="text-slate-200">${p.spectrumBand}</span>
+              </div>
+            </div>
+
+            <!-- Mechanism -->
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">
+                Target Depth &amp; Mechanism
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                ${p.mechanism}
+              </p>
+            </div>
+
+            <!-- Typical Session Parameters -->
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Typical Session Parameters
+              </div>
+              <p class="text-xs font-mono text-slate-200 bg-slate-900/60 rounded-lg px-2.5 py-1.5 border border-slate-800/80">
+                ${p.parameters}
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer: Evidence Tier & Action Buttons -->
+          <div class="pt-2 border-t border-slate-800/80 space-y-2.5">
+            <div class="text-[11px] text-emerald-300/90 font-medium truncate" title="${p.evidence}">
+              • ${p.evidence}
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-details-id="${p.id}"
+                class="details-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-white transition cursor-pointer"
+              >
+                Details &amp; Safety
+              </button>
+              <button
+                type="button"
+                data-load-timer-id="${p.id}"
+                class="load-timer-btn py-2 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-yellow-400 to-amber-400 text-slate-950 hover:brightness-105 transition cursor-pointer"
+              >
+                Use in Timer
+              </button>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      // Attach card button listeners
+      grid.querySelectorAll(".fav-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleFavorite(btn.getAttribute("data-fav-id"));
+        });
+      });
+
+      grid.querySelectorAll(".details-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openProtocolModal(Number(btn.getAttribute("data-details-id")));
+        });
+      });
+
+      grid.querySelectorAll(".load-timer-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          loadProtocolIntoTimer(Number(btn.getAttribute("data-load-timer-id")));
+          document.getElementById("advisor-section").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    // AI Light Protocol Advisor Matcher
+    function matchProtocolForQuery(queryText) {
+      const clean = (queryText || "").trim().toLowerCase();
+      if (!clean) {
+        return { protocol: PROTOCOLS[0], score: 0, matchedTerms: [] };
+      }
+
+      const tokens = clean.split(/[\s,;/]+/).filter((t) => t.length > 1);
+      let best = { protocol: PROTOCOLS[0], score: -1, matchedTerms: [] };
+
+      PROTOCOLS.forEach((p) => {
+        let score = 0;
+        const matched = new Set();
+
+        const condLower = p.condition.toLowerCase();
+        const mechLower = p.mechanism.toLowerCase();
+        const waveLower = p.wavelength.toLowerCase();
+        const domainLower = p.domain.toLowerCase();
+        const kwList = (p.keywords || []).map((k) => k.toLowerCase());
+
+        if (condLower.includes(clean)) {
+          score += 25;
+          matched.add(p.condition);
+        }
+
+        tokens.forEach((tok) => {
+          if (condLower.includes(tok)) {
+            score += 10;
+            matched.add(tok);
+          }
+          if (kwList.some((kw) => kw.includes(tok) || tok.includes(kw))) {
+            score += 8;
+            matched.add(tok);
+          }
+          if (mechLower.includes(tok)) {
+            score += 4;
+            matched.add(tok);
+          }
+          if (waveLower.includes(tok) || domainLower.includes(tok)) {
+            score += 3;
+            matched.add(tok);
+          }
+        });
+
+        if (score > best.score) {
+          best = { protocol: p, score, matchedTerms: Array.from(matched) };
+        }
+      });
+
+      return best;
+    }
+
+    function renderAdvisorRecommendation(queryText = "") {
+      const container = document.getElementById("advisor-result");
+      const { protocol, score, matchedTerms } = matchProtocolForQuery(queryText);
+
+      const matchBadge = score > 0
+        ? `Matched: ${matchedTerms.slice(0, 4).join(", ")}`
+        : "Featured Starting Protocol (#01)";
+
+      container.innerHTML = `
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold gold-badge">
+                ${formatId(protocol.id)}
+              </span>
+              <span class="text-[11px] text-sky-300 font-medium">${matchBadge}</span>
+            </div>
+            <h4 class="text-lg font-extrabold text-white mt-1.5">${protocol.condition}</h4>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full ring-2 ring-white/25" style="background-color: ${protocol.colorHex};"></span>
+            <span class="text-xs font-mono font-semibold text-yellow-300">${protocol.wavelength}</span>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <strong class="text-sky-300">Mechanism:</strong> ${protocol.mechanism}
+        </p>
+
+        <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-xs font-mono text-slate-200">
+          <span class="text-yellow-400">Parameters:</span> ${protocol.parameters}
+        </div>
+
+        <div class="rounded-xl bg-amber-500/10 border border-amber-400/25 p-3 text-xs text-amber-100/90">
+          <strong class="text-amber-300">Safety Note:</strong> ${protocol.safety}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button
+            id="advisor-load-timer-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-yellow-400 to-amber-400 text-slate-950 hover:brightness-105 transition cursor-pointer"
+          >
+            Load ${formatId(protocol.id)} into Timer (${protocol.defaultMinutes} min)
+          </button>
+          <button
+            id="advisor-open-modal-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition cursor-pointer"
+          >
+            Full Protocol View
+          </button>
+        </div>
+      `;
+
+      document.getElementById("advisor-load-timer-btn").addEventListener("click", () => {
+        loadProtocolIntoTimer(protocol.id);
+        showToast(`Loaded ${formatId(protocol.id)} (${protocol.condition}) into timer`, "success");
+      });
+
+      document.getElementById("advisor-open-modal-btn").addEventListener("click", () => {
+        openProtocolModal(protocol.id);
+      });
+    }
+
+    // Timer Logic
+    function populateTimerSelect() {
+      const select = document.getElementById("timer-protocol-select");
+      select.innerHTML = "";
+      PROTOCOLS.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${formatId(p.id)} — ${p.condition}`;
+        if (p.id === Number(state.activeProtocolId)) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function updateTimerUI() {
+      const p = getProtocolById(state.activeProtocolId);
+      const mins = Math.floor(state.secondsRemaining / 60);
+      const secs = state.secondsRemaining % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      document.getElementById("timer-display").textContent = formatted;
+      document.getElementById("timer-protocol-badge").textContent = `${formatId(p.id)} • ${p.domain}`;
+      document.getElementById("timer-swatch-line").style.backgroundColor = p.colorHex;
+      document.getElementById("timer-minutes-input").value = state.timerMinutes;
+      document.getElementById("timer-pulse-select").value = state.pulseMode;
+      document.getElementById("audio-cue-toggle").checked = state.audioCue;
+
+      const totalSecs = Math.max(1, state.timerMinutes * 60);
+      const pct = Math.max(0, Math.min(100, (state.secondsRemaining / totalSecs) * 100));
+      document.getElementById("timer-progress-bar").style.width = `${pct}%`;
+
+      const statusEl = document.getElementById("timer-status-text");
+      if (state.isRunning) {
+        statusEl.textContent = `Running ${state.pulseMode} • ${p.wavelength}`;
+        statusEl.className = "text-xs text-yellow-300 font-semibold";
+      } else if (state.secondsRemaining === 0) {
+        statusEl.textContent = "Session Complete!";
+        statusEl.className = "text-xs text-emerald-300 font-semibold";
+      } else {
+        statusEl.textContent = `Paused / Ready • ${p.wavelength}`;
+        statusEl.className = "text-xs text-sky-400 font-medium";
+      }
+    }
+
+    function loadProtocolIntoTimer(protocolId) {
+      pauseTimer();
+      const p = getProtocolById(protocolId);
+      state.activeProtocolId = p.id;
+      state.timerMinutes = p.defaultMinutes || 15;
+      state.secondsRemaining = state.timerMinutes * 60;
+      populateTimerSelect();
+      updateTimerUI();
+      saveState();
+      addHistoryEntry("Loaded into timer", p);
+    }
+
+    function startTimer() {
+      if (state.isRunning) return;
+      if (state.secondsRemaining <= 0) {
+        state.secondsRemaining = Math.max(1, state.timerMinutes) * 60;
+      }
+      state.isRunning = true;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (state.secondsRemaining > 0) {
+          state.secondsRemaining -= 1;
+          updateTimerUI();
+        } else {
+          pauseTimer();
+          state.completedSessions += 1;
+          saveState();
+          updateStats();
+          playChimeCue();
+          const p = getProtocolById(state.activeProtocolId);
+          addHistoryEntry(`Completed ${state.timerMinutes}m session`, p);
+          showToast(`Session complete for ${formatId(p.id)} (${p.condition})!`, "success");
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      state.isRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      const inputMins = Math.max(1, Math.min(120, Number(document.getElementById("timer-minutes-input").value) || state.timerMinutes));
+      state.timerMinutes = inputMins;
+      state.secondsRemaining = inputMins * 60;
+      saveState();
+      updateTimerUI();
+    }
+
+    // Protocol Detail Modal
+    let currentModalId = null;
+
+    function openProtocolModal(id) {
+      const p = getProtocolById(id);
+      currentModalId = p.id;
+
+      document.getElementById("modal-id").textContent = formatId(p.id);
+      document.getElementById("modal-domain").textContent = p.domain;
+      document.getElementById("modal-title").textContent = p.condition;
+
+      document.getElementById("modal-body").innerHTML = `
+        <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-4 flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-2.5">
+            <span class="w-4 h-4 rounded-full ring-2 ring-white/30" style="background-color: ${p.colorHex};"></span>
+            <span class="font-mono font-semibold text-yellow-300 text-xs sm:text-sm">${p.wavelength}</span>
+          </div>
+          <span class="text-xs text-slate-400">Spectrum Band: <strong class="text-slate-200">${p.spectrumBand}</strong></span>
+        </div>
+
+        <div class="space-y-1">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-sky-400">Target Depth &amp; Biological Mechanism</h5>
+          <p class="leading-relaxed text-slate-200">${p.mechanism}</p>
+        </div>
+
+        <div class="space-y-1">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-yellow-400">Typical Session Parameters</h5>
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 font-mono text-xs sm:text-sm text-white">
+            ${p.parameters}
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Evidence &amp; Clinical Context</h5>
+          <p class="text-slate-200">${p.evidence}</p>
+        </div>
+
+        <div class="rounded-2xl bg-amber-500/10 border border-amber-400/35 p-4 space-y-1">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-amber-300">Precautions &amp; Medical Guidance</h5>
+          <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">${p.safety}</p>
+        </div>
+      `;
+
+      updateModalFavButton(p.id);
+
+      const modal = document.getElementById("protocol-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function updateModalFavButton(id) {
+      const btn = document.getElementById("modal-fav-btn");
+      const isFav = state.favorites.includes(Number(id));
+      btn.textContent = isFav ? "★ Saved in Favorites" : "☆ Save to Favorites";
+      btn.className = isFav
+        ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-yellow-400/20 border border-yellow-400 text-yellow-200 transition cursor-pointer"
+        : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-700 bg-slate-900 hover:border-yellow-400 text-white transition cursor-pointer";
+    }
+
+    function closeProtocolModal() {
+      const modal = document.getElementById("protocol-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      currentModalId = null;
+    }
+
+    // Render History Log
+    function renderHistory() {
+      const container = document.getElementById("history-list");
+      if (!state.history || state.history.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-slate-950/50 border border-slate-800/70 p-4 text-slate-400">
+            No session or protocol interactions logged yet. Load a protocol into the timer or run a session to record local history.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = "";
+      state.history.slice(0, 9).forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "rounded-2xl bg-slate-950/70 border border-slate-800/80 p-3 flex items-start justify-between gap-2";
+        div.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono font-bold text-yellow-400">${formatId(item.protocolId)}</span>
+              <span class="font-semibold text-white truncate">${item.condition}</span>
+            </div>
+            <p class="text-[11px] text-sky-300 mt-0.5">${item.action}</p>
+            <p class="text-[11px] text-slate-400 font-mono truncate mt-0.5">${item.wavelength}</p>
+          </div>
+          <span class="text-[10px] font-mono text-slate-500 shrink-0">${item.date} ${item.time}</span>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Bind Events
+    function bindEvents() {
+      // Theme Toggle
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        state.eyeFriendly = !state.eyeFriendly;
+        applyTheme();
+        saveState();
+        showToast(state.eyeFriendly ? "Eye-Friendly Green/Paper theme enabled" : "Dark Glassmorphism theme enabled");
+      });
+
+      // Search Input
+      const searchInput = document.getElementById("catalog-search");
+      const clearBtn = document.getElementById("clear-search-btn");
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        clearBtn.classList.toggle("hidden", !state.searchQuery.trim());
+        renderCatalog();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        renderCatalog();
+      });
+
+      // Favorites Only Toggle
+      document.getElementById("favorites-only-btn").addEventListener("click", () => {
+        state.favoritesOnly = !state.favoritesOnly;
+        renderFilters();
+        renderCatalog();
+      });
+
+      // Reset Filters
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        state.searchQuery = "";
+        state.selectedDomain = "All";
+        state.selectedSpectrum = "All";
+        state.favoritesOnly = false;
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        renderFilters();
+        renderCatalog();
+      });
+
+      // AI Advisor
+      const advisorInput = document.getElementById("advisor-input");
+      document.getElementById("advisor-match-btn").addEventListener("click", () => {
+        renderAdvisorRecommendation(advisorInput.value);
+      });
+      advisorInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          renderAdvisorRecommendation(advisorInput.value);
+        }
+      });
+
+      document.querySelectorAll(".quick-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const val = chip.getAttribute("data-symptom") || "";
+          advisorInput.value = val;
+          renderAdvisorRecommendation(val);
+        });
+      });
+
+      // Timer Controls
+      document.getElementById("timer-protocol-select").addEventListener("change", (e) => {
+        loadProtocolIntoTimer(Number(e.target.value));
+      });
+
+      document.getElementById("timer-minutes-input").addEventListener("change", (e) => {
+        if (state.isRunning) return;
+        const mins = Math.max(1, Math.min(120, Number(e.target.value) || 15));
+        state.timerMinutes = mins;
+        state.secondsRemaining = mins * 60;
+        saveState();
+        updateTimerUI();
+      });
+
+      document.getElementById("timer-pulse-select").addEventListener("change", (e) => {
+        state.pulseMode = e.target.value;
+        saveState();
+        updateTimerUI();
+      });
+
+      document.getElementById("audio-cue-toggle").addEventListener("change", (e) => {
+        state.audioCue = e.target.checked;
+        saveState();
+      });
+
+      document.getElementById("timer-start-btn").addEventListener("click", startTimer);
+      document.getElementById("timer-pause-btn").addEventListener("click", pauseTimer);
+      document.getElementById("timer-reset-btn").addEventListener("click", resetTimer);
+
+      // Modal Controls
+      document.getElementById("modal-close-btn").addEventListener("click", closeProtocolModal);
+      document.getElementById("protocol-modal").addEventListener("click", (e) => {
+        if (e.target.id === "protocol-modal") closeProtocolModal();
+      });
+      document.getElementById("modal-fav-btn").addEventListener("click", () => {
+        if (currentModalId !== null) toggleFavorite(currentModalId);
+      });
+      document.getElementById("modal-load-timer-btn").addEventListener("click", () => {
+        if (currentModalId !== null) {
+          const id = currentModalId;
+          closeProtocolModal();
+          loadProtocolIntoTimer(id);
+          document.getElementById("advisor-section").scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      // Clear History
+      document.getElementById("clear-history-btn").addEventListener("click", () => {
+        state.history = [];
+        saveState();
+        renderHistory();
+        showToast("Local history cleared");
+      });
+    }
+
+    // Initialize Application
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyTheme();
+      updateStats();
+      renderFilters();
+      renderCatalog();
+      renderAdvisorRecommendation("");
+      populateTimerSelect();
+      updateTimerUI();
+      renderHistory();
+      bindEvents();
+    });
+  </script>
+</body>
+</html>
